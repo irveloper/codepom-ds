@@ -173,12 +173,13 @@
   transition: border-color var(--pom-duration-fast) var(--pom-ease-out), box-shadow var(--pom-duration-fast) var(--pom-ease-out);
 }
 .pom-input::placeholder, .pom-textarea::placeholder { color: var(--pom-text-tertiary); }
-.pom-input:focus, .pom-textarea:focus, .pom-select:focus { border-color: var(--pom-primary); box-shadow: 0 0 0 2px rgba(251,176,64,0.2); }
+/* Fields drop the outline (it would sit outside the rounded box), so the ring must be solid: 2px amber, ≥3:1. */
+.pom-input:focus, .pom-textarea:focus, .pom-select:focus { border-color: var(--pom-primary); box-shadow: var(--pom-focus-ring); }
 .pom-input:disabled, .pom-textarea:disabled, .pom-select:disabled { opacity: 0.45; cursor: not-allowed; }
 .pom-input--sm { padding: 7px 11px; font-size: 13px; }
 .pom-input--lg { padding: 13px 16px; font-size: 16px; }
 .pom-input--error, .pom-textarea--error, .pom-select--error { border-color: var(--pom-error); }
-.pom-input--error:focus, .pom-textarea--error:focus, .pom-select--error:focus { box-shadow: 0 0 0 2px rgba(248,113,113,0.2); }
+.pom-input--error:focus, .pom-textarea--error:focus, .pom-select--error:focus { box-shadow: 0 0 0 2px var(--pom-error); }
 .pom-textarea { min-height: 96px; line-height: 1.5; }
 .pom-input-wrapper { position: relative; display: flex; align-items: center; }
 .pom-input--has-leading  { padding-left: 38px; }
@@ -539,7 +540,7 @@
 .pom-mega--has-feature .pom-mega__inner { grid-template-columns: 1fr 240px; }
 .pom-mega__list { display: flex; flex-direction: column; padding: var(--pom-space-6); }
 .pom-mega__eyebrow, .pom-mega__feature-eyebrow, .pom-drawer__eyebrow, .pom-drawer__feature-eyebrow {
-  font-family: var(--pom-font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--pom-primary);
+  font-family: var(--pom-font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--pom-primary);
 }
 .pom-mega__heading { margin: 6px 0 var(--pom-space-4); font-size: 15px; font-weight: 600; color: var(--pom-foreground); }
 .pom-mega__links { display: flex; flex-direction: column; gap: 2px; list-style: none; margin: 0; padding: 0; }
@@ -968,10 +969,36 @@ button.pom-link { background: none; border-width: 0 0 1px; padding: 0 0 1px; fon
   position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px;
   border: 1px var(--pom-border-style, solid) color-mix(in srgb, var(--pom-primary) 55%, transparent);
   border-radius: var(--pom-radius-sm); background: var(--pom-background);
-  font-family: var(--pom-font-mono); font-size: 9px; color: var(--pom-primary);
+  font-family: var(--pom-font-mono); font-size: 11px; color: var(--pom-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pom-status__dot--pulse, .pom-terminal__cursor { animation: none; }
-  .pom-option, .pom-link { transition: none; }
+  .pom-option, .pom-link, .pom-skip-link { transition: none; }
+}
+
+/* ── SkipLink ─────────────────────────────────────────────────────── */
+/* Parked above the viewport (still in the accessibility tree) until it takes focus. */
+.pom-skip-link {
+  position: fixed; top: var(--pom-space-3); left: var(--pom-space-3); z-index: calc(var(--pom-z-toast, 9999) + 1);
+  padding: 10px 16px; border-radius: var(--pom-radius-md);
+  background: var(--pom-primary); color: var(--pom-text-on-primary);
+  font-family: var(--pom-font-mono); font-size: var(--pom-type-label-size); font-weight: 600; letter-spacing: 0.04em;
+  text-decoration: none; transform: translateY(calc(-100% - var(--pom-space-6)));
+  transition: transform var(--pom-duration-fast) var(--pom-ease-out);
+}
+.pom-skip-link:focus, .pom-skip-link:focus-visible { transform: none; outline: 2px solid var(--pom-foreground); outline-offset: 2px; }
+
+/* ── Forced colors (Windows High Contrast) ────────────────────────── */
+/* Box-shadow rings and background fills are dropped in this mode, so draw real outlines
+   and keep selected states visible without relying on color. */
+@media (forced-colors: active) {
+  .pom-input:focus, .pom-textarea:focus, .pom-select:focus,
+  .pom-option:has(.pom-option__input:focus-visible),
+  .pom-checkbox__input:focus-visible + .pom-checkbox__box,
+  .pom-radio__input:focus-visible + .pom-radio__box,
+  .pom-toggle__input:focus-visible + .pom-toggle__track { outline: 2px solid CanvasText; outline-offset: 2px; }
+  .pom-option--selected { border-width: 2px; border-color: Highlight; }
+  .pom-option--selected .pom-option__indicator,
+  .pom-status__dot { forced-color-adjust: none; }
 }

@@ -32,7 +32,7 @@
   /* ── Accessible text scale (WCAG AA on --pom-navy-900) ──────────── */
   --pom-text-primary:    #F8FAFC;  /* 17.6:1 — body, headings          */
   --pom-text-secondary:  #94A3B8;  /*  7.2:1 — labels, captions        */
-  --pom-text-tertiary:   #64748B;  /*  3.9:1 — large text / decorative */
+  --pom-text-tertiary:   #7D8FA6;  /*  5.6:1 — ≥4.5:1 on every DS surface */
   --pom-text-on-primary: #0B132B;  /* text on amber/cyan surfaces       */
 
   /* ── Typography ─────────────────────────────────────────────────── */
@@ -75,14 +75,14 @@
   --pom-type-body-size:     15px;
   --pom-type-body-leading:  1.6;
 
-  --pom-type-small-size:    11.5px;
+  --pom-type-small-size:    13px;
   --pom-type-small-leading: 1.4;
 
-  --pom-type-label-size:     11px;
+  --pom-type-label-size:     12px;
   --pom-type-label-leading:  1.5;
   --pom-type-label-tracking: 0.06em;
 
-  --pom-type-caption-size:    10.5px;
+  --pom-type-caption-size:    12px;
   --pom-type-caption-leading: 1.5;
 
   --pom-type-mono-size:    12px;
@@ -128,7 +128,7 @@
   --pom-focus-ring: 0 0 0 2px var(--pom-amber-400);
 
   /* ── Interaction surfaces ───────────────────────────────────────── */
-  --pom-border-strong:  #3A506B;              /* hover / emphasized borders */
+  --pom-border-strong:  #52698A;              /* control outlines, hover — 3.2:1, meets WCAG 1.4.11 */
   --pom-surface-hover:  #1C2541;              /* hover fill on dark surfaces */
   --pom-primary-hover:  #F59E0B;
   --pom-primary-tint:   rgba(251,176,64,0.12);
