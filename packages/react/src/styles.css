@@ -588,7 +588,8 @@
   transform: translateX(100%); visibility: hidden; will-change: transform;
   transition: transform var(--pom-duration-slow) var(--pom-ease-out), visibility var(--pom-duration-slow);
 }
-.pom-drawer--open { transform: none; visibility: visible; }
+/* Become visible at once on open (only the close waits for the slide-out), so focus can move in. */
+.pom-drawer--open { transform: none; visibility: visible; transition: transform var(--pom-duration-slow) var(--pom-ease-out), visibility 0s; }
 .pom-drawer__header, .pom-drawer__footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--pom-space-3); padding: 14px 18px; flex-shrink: 0; }
 .pom-drawer__header { border-bottom: 1px var(--pom-border-style, solid) var(--pom-border); }
 .pom-drawer__footer { border-top: 1px var(--pom-border-style, solid) var(--pom-border); }
@@ -603,6 +604,7 @@
 .pom-drawer__screens { display: flex; width: 200%; height: 100%; transition: transform var(--pom-duration-slow) var(--pom-ease-out); }
 .pom-drawer__screens--detail { transform: translateX(-50%); }
 .pom-drawer__screen { width: 50%; height: 100%; flex-shrink: 0; overflow-y: auto; padding: 8px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; transition: visibility var(--pom-duration-slow); }
+.pom-drawer__screen[aria-hidden="false"] { transition: none; }
 .pom-drawer__screen[aria-hidden="true"] { visibility: hidden; }
 .pom-drawer__nav-link, .pom-drawer__group-head {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 18px 2px; text-align: left; text-decoration: none;

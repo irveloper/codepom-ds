@@ -121,6 +121,32 @@ describe('Navbar', () => {
       expect(document.querySelector('.pom-drawer__screens--detail')).not.toBeInTheDocument()
     })
 
+    it('moves focus to Back on drill-in and back to the group on return', async () => {
+      render(<Navbar menus={menus} labels={{ back: 'Volver' }} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+      const dialog = screen.getByRole('dialog')
+      const group = within(dialog).getByRole('button', { name: /Services/ })
+      expect(group).toHaveAttribute('aria-expanded', 'false')
+      await userEvent.click(group)
+      expect(group).toHaveAttribute('aria-expanded', 'true')
+      expect(within(dialog).getByRole('button', { name: 'Volver', hidden: true })).toHaveFocus()
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Volver', hidden: true }))
+      expect(group).toHaveFocus()
+    })
+
+    it('keeps Tab and Shift+Tab inside the open drawer', async () => {
+      render(<Navbar links={links} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+      const dialog = screen.getByRole('dialog')
+      const close = within(dialog).getByRole('button', { name: 'Close menu' })
+      const last = within(dialog).getByRole('link', { name: 'Team' })
+      expect(close).toHaveFocus()
+      await userEvent.tab({ shift: true })
+      expect(last).toHaveFocus()
+      await userEvent.tab()
+      expect(close).toHaveFocus()
+    })
+
     it('uses custom labels and footer', async () => {
       render(
         <Navbar

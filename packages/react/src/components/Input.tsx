@@ -123,6 +123,17 @@ export interface FieldProps {
   className?: string
 }
 
+type DescribableProps = {
+  'aria-describedby'?: string
+  'aria-required'?: boolean | 'true' | 'false'
+  required?: boolean
+}
+
+/**
+ * Wraps a single control with its label, hint and error. The hint or error is linked to the
+ * control through `aria-describedby`, and `required` is announced with `aria-required`,
+ * so a screen reader reads the message when the control takes focus.
+ */
 export const Field: React.FC<FieldProps> = ({
   label,
   htmlFor,
@@ -132,26 +143,48 @@ export const Field: React.FC<FieldProps> = ({
   aside,
   children,
   className = '',
-}) => (
-  <div className={`pom-field ${className}`.trim()}>
-    {aside ? (
-      <div className="pom-field__label-row">
-        <Label htmlFor={htmlFor} required={required}>
-          {label}
-        </Label>
-        <span className="pom-field__aside">{aside}</span>
-      </div>
-    ) : (
-      <Label htmlFor={htmlFor} required={required}>
-        {label}
-      </Label>
-    )}
-    {children}
-    {hint && !error && <p className="pom-field__hint">{hint}</p>}
-    {error && (
-      <p className="pom-field__error" role="alert">
-        {error}
-      </p>
-    )}
-  </div>
-)
+}) => {
+  const uid = React.useId()
+  const base = htmlFor ?? uid
+  const hintId = `${base}-hint`
+  const errorId = `${base}-error`
+  const messageId = error ? errorId : hint ? hintId : undefined
+
+  let control = children
+  if (React.isValidElement<DescribableProps>(children) && children.type !== React.Fragment) {
+    const own = children.props
+    const describedBy = [own['aria-describedby'], messageId].filter(Boolean).join(' ') || undefined
+    const ariaRequired = own['aria-required'] ?? (required && !own.required ? true : undefined)
+    control = React.cloneElement(children, { 'aria-describedby': describedBy, 'aria-required': ariaRequired })
+  }
+
+  const labelEl = (
+    <Label htmlFor={htmlFor} required={required}>
+      {label}
+    </Label>
+  )
+
+  return (
+    <div className={`pom-field ${className}`.trim()}>
+      {aside ? (
+        <div className="pom-field__label-row">
+          {labelEl}
+          <span className="pom-field__aside">{aside}</span>
+        </div>
+      ) : (
+        labelEl
+      )}
+      {control}
+      {hint && !error && (
+        <p id={hintId} className="pom-field__hint">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={errorId} className="pom-field__error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}

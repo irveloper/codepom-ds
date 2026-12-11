@@ -14,6 +14,8 @@ Accessible by default: WCAG 2.2 AA contrast, a readable type floor, visible focu
 - New `SkipLink`: hidden until focused, jumps to `#main` (WCAG 2.4.1).
 - Inputs, textareas and selects show a solid 2px focus ring (base) or a 2px underline (blueprint). Before, a rule with `outline: none` overrode the global focus style and left only a faint glow.
 - Nothing renders text below 11px; 11px is kept for all-caps mono labels (badges, eyebrows, chips, table headers, step markers). Form labels and field errors use the 12px caption size.
+- `Field` links its hint or error to the control with `aria-describedby`, keeping any description the control already has, and sets `aria-required` when `required` is set and the control isn't natively required. A screen reader now reads "Required" or "Valid work email required" when the field takes focus, not only when the alert fires. Works with `Input`, `Textarea`, `Select` and single-select `ChipGroup`.
+- `Navbar` mobile drawer: focus now moves into the drawer on open. It used to stay on the hamburger, because the drawer was still `visibility: hidden` at that moment. Tab and Shift+Tab cycle inside the open drawer. Drilling into a menu moves focus to Back, and Back returns it to the group, which now reports `aria-expanded`.
 - Forced-colors (Windows High Contrast) support: real outlines replace box-shadow focus rings, and selected option cards stay distinguishable.
 
 **Tests that keep it this way**

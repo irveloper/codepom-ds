@@ -97,3 +97,17 @@ describe('ChipGroup (multiple)', () => {
     expect(onChange).toHaveBeenLastCalledWith(['mid'])
   })
 })
+
+describe('ChipGroup inside a Field', () => {
+  it('gets the error as its description and is announced as required', async () => {
+    const { Field } = await import('../Input')
+    render(
+      <Field label="Budget" required error="Select a range">
+        <ChipGroup label="Budget" options={options} value={null} onChange={() => {}} invalid />
+      </Field>
+    )
+    const group = screen.getByRole('radiogroup', { name: 'Budget' })
+    expect(group).toHaveAttribute('aria-required', 'true')
+    expect(group).toHaveAccessibleDescription('Select a range')
+  })
+})

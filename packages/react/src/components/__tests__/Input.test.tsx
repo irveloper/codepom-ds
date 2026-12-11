@@ -115,6 +115,48 @@ describe('Field', () => {
     expect(screen.queryByText('hint')).not.toBeInTheDocument()
   })
 
+  it('links the hint, then the error, to the control with aria-describedby', () => {
+    const { rerender } = render(
+      <Field label="Name" htmlFor="n" hint="Your full name">
+        <Input id="n" />
+      </Field>
+    )
+    expect(screen.getByLabelText('Name')).toHaveAccessibleDescription('Your full name')
+    rerender(
+      <Field label="Name" htmlFor="n" hint="Your full name" error="Required field">
+        <Input id="n" />
+      </Field>
+    )
+    expect(screen.getByLabelText('Name')).toHaveAccessibleDescription('Required field')
+  })
+
+  it('keeps a description the control already has', () => {
+    render(
+      <>
+        <span id="extra">Extra</span>
+        <Field label="Name" htmlFor="n" error="Required field">
+          <Input id="n" aria-describedby="extra" />
+        </Field>
+      </>
+    )
+    expect(screen.getByLabelText('Name')).toHaveAccessibleDescription('Extra Required field')
+  })
+
+  it('announces required with aria-required unless the control is natively required', () => {
+    const { rerender } = render(
+      <Field label="Email" htmlFor="e" required>
+        <Input id="e" />
+      </Field>
+    )
+    expect(screen.getByLabelText(/Email/)).toHaveAttribute('aria-required', 'true')
+    rerender(
+      <Field label="Email" htmlFor="e" required>
+        <Input id="e" required />
+      </Field>
+    )
+    expect(screen.getByLabelText(/Email/)).not.toHaveAttribute('aria-required')
+  })
+
   it('marks label required when required prop set', () => {
     render(
       <Field label="Email" required>
