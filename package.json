@@ -18,7 +18,8 @@
     "changeset": "changeset",
     "version:packages": "changeset version",
     "publish:packages": "pnpm build:packages && changeset publish",
-    "lint": "eslint src/stories/**/*.{ts,tsx}"
+    "lint": "eslint src/stories/**/*.{ts,tsx}",
+    "prepare": "test -n \"$CI\" || lefthook install"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",
@@ -30,6 +31,8 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@storybook/builder-vite": "^10.4.6",
     "@storybook/react-vite": "^10.4.6",
     "@types/react": "^18.3.31",
@@ -38,6 +41,7 @@
     "@typescript-eslint/parser": "^8.61.1",
     "eslint": "^10.5.0",
     "eslint-plugin-storybook": "^10.4.6",
+    "lefthook": "^2.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "^10.4.6"
