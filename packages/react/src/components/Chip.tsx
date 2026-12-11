@@ -40,6 +40,8 @@ interface ChipGroupBaseProps<V extends string> {
   /** Accessible name; or pass `aria-labelledby`. */
   label?: string
   'aria-labelledby'?: string
+  /** Set by `Field` when the choice is required; announced on single-select (radio) groups. */
+  'aria-required'?: boolean | 'true' | 'false'
   'aria-describedby'?: string
   /** Marks the group invalid (e.g. a required choice is missing). */
   invalid?: boolean
@@ -104,6 +106,7 @@ export function ChipGroup<V extends string = string>(props: ChipGroupProps<V>) {
       aria-label={label}
       aria-labelledby={props['aria-labelledby']}
       aria-describedby={props['aria-describedby']}
+      aria-required={props.multiple ? undefined : props['aria-required'] || undefined}
       aria-invalid={invalid || undefined}
       className={cx('pom-chip-group', invalid && 'pom-chip-group--invalid', className)}
     >

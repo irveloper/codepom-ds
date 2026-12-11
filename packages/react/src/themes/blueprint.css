@@ -25,8 +25,6 @@
   --pom-label-transform: uppercase;
   --pom-label-tracking:  0.04em;
 
-  /* #64748B is 3.9:1 on navy-900; #6E819A is 4.7:1 and passes WCAG AA for small text. */
-  --pom-text-tertiary: #6E819A;
 }
 
 /* ── Button ───────────────────────────────────────────────────────── */
@@ -39,7 +37,7 @@
 
 /* ── Badge → mono sharp label ─────────────────────────────────────── */
 [data-pom-theme="blueprint"] .pom-badge {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.6;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.6;
   padding: 2px 7px; border-radius: 2px;
 }
 [data-pom-theme="blueprint"] .pom-badge--default { color: var(--pom-text-tertiary); border-color: var(--pom-border); }
@@ -57,12 +55,13 @@
 
 /* ── Form → transparent underline fields ──────────────────────────── */
 [data-pom-theme="blueprint"] .pom-label {
-  font-size: 10.5px; font-weight: 400; letter-spacing: 0.07em; color: var(--pom-text-tertiary);
+  font-size: var(--pom-type-caption-size); font-weight: 400; letter-spacing: 0.07em; color: var(--pom-text-tertiary);
 }
 [data-pom-theme="blueprint"] .pom-input,
 [data-pom-theme="blueprint"] .pom-textarea,
 [data-pom-theme="blueprint"] .pom-select {
-  background: transparent; border: none; border-bottom: 1px solid var(--pom-border);
+  /* The underline is the field's only boundary, so it uses the 3:1 control border. */
+  background: transparent; border: none; border-bottom: 1px solid var(--pom-border-strong);
   font-size: 15px; padding: 7px 0; box-shadow: none;
 }
 [data-pom-theme="blueprint"] .pom-select { padding-right: 24px; }
@@ -71,12 +70,15 @@
 [data-pom-theme="blueprint"] .pom-input__icon--leading { left: 0; }
 [data-pom-theme="blueprint"] .pom-input:focus,
 [data-pom-theme="blueprint"] .pom-textarea:focus,
-[data-pom-theme="blueprint"] .pom-select:focus { border-bottom-color: var(--pom-primary); box-shadow: none; }
+[data-pom-theme="blueprint"] .pom-select:focus {
+  /* A 2px underline: the 1px color change alone is too faint to find the caret. */
+  border-bottom-color: var(--pom-primary); box-shadow: inset 0 -1px 0 var(--pom-primary);
+}
 [data-pom-theme="blueprint"] .pom-input--error,
 [data-pom-theme="blueprint"] .pom-textarea--error,
 [data-pom-theme="blueprint"] .pom-select--error { border-bottom-color: var(--pom-error); }
 [data-pom-theme="blueprint"] .pom-field__hint,
-[data-pom-theme="blueprint"] .pom-field__error { font-family: var(--pom-font-mono); font-size: 10.5px; margin-top: 3px; }
+[data-pom-theme="blueprint"] .pom-field__error { font-family: var(--pom-font-mono); font-size: var(--pom-type-caption-size); margin-top: 3px; }
 
 /* ── Accordion: larger display titles, rotating plus ──────────────── */
 [data-pom-theme="blueprint"] .pom-accordion__trigger { padding: 22px 0; font-size: 19px; }
@@ -85,13 +87,13 @@
 /* ── Chip → square mono tag ───────────────────────────────────────── */
 [data-pom-theme="blueprint"] .pom-chip { border-radius: 0; border-color: var(--pom-border); color: var(--pom-text-tertiary); }
 [data-pom-theme="blueprint"] .pom-chip--sm,
-[data-pom-theme="blueprint"] .pom-chip--md { font-size: 10.5px; padding: 4px 12px; letter-spacing: 0.05em; }
+[data-pom-theme="blueprint"] .pom-chip--md { font-size: 11px; padding: 4px 12px; letter-spacing: 0.05em; }
 [data-pom-theme="blueprint"] .pom-chip:hover:not(.pom-chip--selected):not(:disabled) { color: var(--pom-text-secondary); border-color: var(--pom-secondary); }
 [data-pom-theme="blueprint"] .pom-chip--selected { color: var(--pom-primary); border-color: color-mix(in srgb, var(--pom-primary) 40%, transparent); background: color-mix(in srgb, var(--pom-primary) 8%, transparent); }
 
 /* ── Tabs / tables ────────────────────────────────────────────────── */
 [data-pom-theme="blueprint"] .pom-tabs__tab { font-size: 12px; }
-[data-pom-theme="blueprint"] .pom-table__th { font-size: 10.5px; letter-spacing: 0.07em; }
+[data-pom-theme="blueprint"] .pom-table__th { font-size: 11px; letter-spacing: 0.07em; }
 
 /* ── Navbar / mega menu / drawer ──────────────────────────────────── */
 [data-pom-theme="blueprint"] .pom-navbar__link    { font-size: 12px; text-transform: none; letter-spacing: 0; color: var(--pom-text-tertiary); }

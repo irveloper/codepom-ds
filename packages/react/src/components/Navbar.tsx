@@ -1,6 +1,12 @@
 import React from 'react'
 import { Icon } from './Icon'
 
+// checkVisibility is missing in older browsers and jsdom; treat the element as shown there.
+const isShown = (el: HTMLElement) =>
+  typeof el.checkVisibility === 'function' ? el.checkVisibility({ visibilityProperty: true }) : true
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export interface NavLink {
   label: string
   href: string
@@ -105,6 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const drawerRef = React.useRef<HTMLDivElement>(null)
   const hamburgerRef = React.useRef<HTMLButtonElement>(null)
   const closeBtnRef = React.useRef<HTMLButtonElement>(null)
+  const backBtnRef = React.useRef<HTMLButtonElement>(null)
+  const groupHeadRefs = React.useRef<(HTMLButtonElement | null)[]>([])
+  // Where focus goes after the drill-down screen changes: the Back button, or the group that was open.
+  const drillFocus = React.useRef<'back' | number | null>(null)
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   // A panel opened by hover should not be closed by the click that usually follows it.
   const openedByHover = React.useRef(false)
@@ -183,6 +193,33 @@ export const Navbar: React.FC<NavbarProps> = ({
     const t = setTimeout(() => setMobileMenu(null), DRAWER_TRANSITION)
     return () => clearTimeout(t)
   }, [mobileOpen])
+
+  // Keep keyboard focus on the screen being shown when drilling in and out of a menu.
+  React.useEffect(() => {
+    const target = drillFocus.current
+    drillFocus.current = null
+    if (target === 'back') backBtnRef.current?.focus()
+    else if (target !== null) groupHeadRefs.current[target]?.focus()
+  }, [mobileMenu])
+
+  // The drawer is modal: Tab and Shift+Tab cycle through its visible controls.
+  const trapFocus = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab') return
+    const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (el) => !el.closest('[aria-hidden="true"]') && isShown(el)
+    )
+    if (items.length === 0) return
+    const first = items[0]
+    const last = items[items.length - 1]
+    const active = document.activeElement
+    if (e.shiftKey && (active === first || !items.includes(active as HTMLElement))) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && (active === last || !items.includes(active as HTMLElement))) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
 
   const closeOnLinkClick =
     (close: () => void) =>
@@ -354,6 +391,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={labels.drawer}
             aria-hidden={!mobileOpen}
             onClick={closeOnLinkClick(() => setMobileOpen(false))}
+            onKeyDown={trapFocus}
           >
             <div className="pom-drawer__header">
               {mobileLogo ?? logo}
@@ -387,10 +425,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {menus.map((menu, i) => (
                     <button
                       key={menu.label}
+                      ref={(el) => {
+                        groupHeadRefs.current[i] = el
+                      }}
                       type="button"
                       className="pom-drawer__group-head"
                       aria-controls={`${uid}-drawer-menu-${i}`}
+                      aria-expanded={mobileMenu === i}
                       onClick={() => {
+                        drillFocus.current = 'back'
                         setMobileMenu(i)
                         onMenuOpen?.(menu, 'mobile', 'click')
                       }}
@@ -405,7 +448,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="pom-drawer__screen" aria-hidden={mobileMenu === null}>
                   {detail && (
                     <div id={`${uid}-drawer-menu-${detailIndex}`} className="pom-drawer__detail">
-                      <button type="button" className="pom-drawer__back" onClick={() => setMobileMenu(null)}>
+                      <button
+                        ref={backBtnRef}
+                        type="button"
+                        className="pom-drawer__back"
+                        onClick={() => {
+                          drillFocus.current = mobileMenu
+                          setMobileMenu(null)
+                        }}
+                      >
                         {chevron('pom-drawer__chevron')}
                         {labels.back}
                       </button>

@@ -20,7 +20,7 @@ export const semantic = {
   border:       '#1C2541',
   textPrimary:   '#F8FAFC',
   textSecondary: '#94A3B8',
-  textTertiary:  '#64748B',
+  textTertiary:  '#7D8FA6',
   textOnPrimary: '#0B132B',
 };
 

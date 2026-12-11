@@ -18,7 +18,7 @@ const preset = {
         muted:      'var(--pom-text-secondary, #94A3B8)',
         border: {
           DEFAULT: 'var(--pom-border, #1C2541)',
-          strong:  'var(--pom-border-strong, #3A506B)',
+          strong:  'var(--pom-border-strong, #52698A)',
         },
         card:      'var(--pom-card, #08192E)',
         secondary: 'var(--pom-secondary, #1C2541)',
@@ -39,7 +39,7 @@ const preset = {
         fg: {
           DEFAULT:   'var(--pom-text-primary, #F8FAFC)',
           secondary: 'var(--pom-text-secondary, #94A3B8)',
-          tertiary:  'var(--pom-text-tertiary, #64748B)',
+          tertiary:  'var(--pom-text-tertiary, #7D8FA6)',
           'on-primary': 'var(--pom-text-on-primary, #0B132B)',
         },
         code: {

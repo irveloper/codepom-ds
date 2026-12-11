@@ -135,6 +135,8 @@ export type { ListProps, ListMarker, ListSize } from './components/List'
 export { Blockquote } from './components/Blockquote'
 export type { BlockquoteProps } from './components/Blockquote'
 
+export { SkipLink } from './components/SkipLink'
+export type { SkipLinkProps } from './components/SkipLink'
 export { StatusDot } from './components/StatusDot'
 export type { StatusDotProps, StatusTone } from './components/StatusDot'
 
