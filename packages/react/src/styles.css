@@ -783,6 +783,7 @@
 .pom-link--subtle:hover { color: var(--pom-foreground); border-color: var(--pom-border-strong, var(--pom-navy-700)); }
 .pom-link--mono { font-family: var(--pom-font-mono); font-size: var(--pom-type-mono-size); line-height: var(--pom-type-mono-leading); }
 .pom-link__external { white-space: pre; }
+button.pom-link { background: none; border-width: 0 0 1px; padding: 0 0 1px; font: inherit; text-align: left; }
 
 /* Brand watermark: scattered monospace "c" glyphs. */
 .pom-placeholder {

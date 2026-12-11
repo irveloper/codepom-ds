@@ -75,3 +75,15 @@ describe('CardFooter', () => {
     expect(card).toHaveClass('pom-card')
   })
 })
+
+describe('Card ref', () => {
+  it('forwards its ref to the rendered element', () => {
+    const ref = React.createRef<HTMLElement>()
+    render(
+      <Card as="section" ref={ref}>
+        x
+      </Card>
+    )
+    expect(ref.current?.tagName).toBe('SECTION')
+  })
+})

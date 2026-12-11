@@ -27,31 +27,26 @@ export interface CardFooterProps {
   className?: string
 }
 
-export const Card: React.FC<CardProps> = ({
-  elevation = 1,
-  padding = 'md',
-  interactive = false,
-  children,
-  className = '',
-  as: Component = 'div',
-  ...rest
-}) => {
-  const classes = [
-    'pom-card',
-    `pom-card--elevation-${elevation}`,
-    padding !== 'none' ? `pom-card--pad-${padding}` : '',
-    interactive ? 'pom-card--interactive' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+export const Card = React.forwardRef<HTMLElement, CardProps>(
+  ({ elevation = 1, padding = 'md', interactive = false, children, className = '', as: Component = 'div', ...rest }, ref) => {
+    const classes = [
+      'pom-card',
+      `pom-card--elevation-${elevation}`,
+      padding !== 'none' ? `pom-card--pad-${padding}` : '',
+      interactive ? 'pom-card--interactive' : '',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ')
 
-  return (
-    <Component {...rest} className={classes}>
-      {children}
-    </Component>
-  )
-}
+    return (
+      <Component ref={ref} {...rest} className={classes}>
+        {children}
+      </Component>
+    )
+  }
+)
+Card.displayName = 'Card'
 
 export const CardHeader: React.FC<CardHeaderProps> = ({ children, className = '' }) => (
   <div className={`pom-card__header ${className}`.trim()}>{children}</div>

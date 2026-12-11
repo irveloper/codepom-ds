@@ -151,7 +151,7 @@ export { Placeholder } from './components/Placeholder'
 export type { PlaceholderProps, PlaceholderSize } from './components/Placeholder'
 
 export { TextLink } from './components/TextLink'
-export type { TextLinkProps, TextLinkVariant } from './components/TextLink'
+export type { TextLinkProps, TextLinkAnchorProps, TextLinkButtonProps, TextLinkVariant } from './components/TextLink'
 
 export { OptionCard, OptionCardGroup } from './components/OptionCard'
 export type {

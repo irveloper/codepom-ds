@@ -119,3 +119,16 @@ describe('Placeholder / Frame', () => {
     expect(container.querySelector('.pom-frame__bar')).toBeNull()
   })
 })
+
+describe('TextLink as button', () => {
+  it('renders a link-styled button for in-page actions', () => {
+    render(
+      <TextLink as="button" variant="subtle">
+        Cookie preferences
+      </TextLink>
+    )
+    const btn = screen.getByRole('button', { name: 'Cookie preferences' })
+    expect(btn).toHaveAttribute('type', 'button')
+    expect(btn).toHaveClass('pom-link', 'pom-link--subtle')
+  })
+})
