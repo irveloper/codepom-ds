@@ -1,12 +1,15 @@
 {
   "name": "@codepom/tokens",
   "version": "2.2.0",
-  "description": "CodePom design tokens — CSS custom properties, JS constants, Tailwind preset",
+  "description": "CodePom design tokens \u2014 CSS custom properties, JS constants, Tailwind preset",
   "type": "module",
   "exports": {
     "./css": "./css/tokens.css",
     "./reset": "./css/reset.css",
-    "./js": "./js/index.js",
+    "./js": {
+      "types": "./js/index.d.ts",
+      "default": "./js/index.js"
+    },
     "./tailwind": "./tailwind/preset.js"
   },
   "files": [

@@ -24,6 +24,16 @@ export const semantic = {
   textOnPrimary: '#0B132B',
 };
 
+/** Code surfaces (Terminal, code blocks). */
+export const code = {
+  bg:       '#0D0C0A',
+  border:   '#1C1A16',
+  fg:       '#CFC9BC',
+  fgStrong: '#ECE8DC',
+  muted:    '#8A877E',
+  chrome:   '#4A4C52',
+};
+
 export const spacing = {
   0: '0px', 1: '4px', 2: '8px', 3: '12px', 4: '16px',
   5: '20px', 6: '24px', 8: '32px', 10: '40px',
@@ -60,5 +70,5 @@ export const font = {
   mono: '"Space Mono", "Courier New", monospace',
 };
 
-const tokens = { colors, semantic, spacing, radius, shadow, duration, easing, font };
+const tokens = { colors, semantic, code, spacing, radius, shadow, duration, easing, font };
 export default tokens;

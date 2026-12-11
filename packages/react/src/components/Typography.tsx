@@ -4,7 +4,7 @@ import React from 'react'
  * One type scale for every page (modelled on codepom.io's MVP Build page).
  * Roles map to --pom-type-* tokens and the matching Tailwind `text-{role}` utilities.
  */
-export type TextTone = 'default' | 'secondary' | 'tertiary' | 'accent' | 'inherit'
+export type TextTone = 'default' | 'secondary' | 'tertiary' | 'accent' | 'success' | 'warning' | 'error' | 'inherit'
 export type HeadingSize = 'page' | 'title' | 'item' | 'stat'
 export type TextVariant = 'lead' | 'body' | 'small' | 'caption' | 'mono' | 'stat'
 export type LabelSize = 'md' | 'sm'
