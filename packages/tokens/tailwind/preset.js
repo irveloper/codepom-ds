@@ -2,21 +2,65 @@
 const preset = {
   theme: {
     extend: {
+      // Semantic colors read the live CSS variables (with the default value as fallback), so a
+      // theme or a [data-pom-theme] override flows through to `bg-card`, `text-fg-tertiary`, …
+      // The brand scales (navy/amber/cyan/ivory) stay literal: they are the palette, not roles.
       colors: {
         navy:  { 950: '#08192E', 900: '#0B132B', 800: '#1C2541', 700: '#3A506B' },
         amber: { 400: '#FBB040', 500: '#F59E0B', 600: '#EA580C' },
         cyan:  { 400: '#00DFFF', 500: '#38BDF8' },
         ivory: { 50: '#FDFCF0', 100: '#F8FAFC' },
-        success: '#4ADE80',
-        warning: '#FB923C',
-        error:   '#F87171',
-        foreground:  '#F8FAFC',
-        background:  '#0B132B',
-        muted:       '#94A3B8',
-        border:      '#1C2541',
-        card:        '#08192E',
-        primary:     '#FBB040',
-        accent:      '#00DFFF',
+        success: 'var(--pom-success, #4ADE80)',
+        warning: 'var(--pom-warning, #FB923C)',
+        error:   'var(--pom-error, #F87171)',
+        foreground: 'var(--pom-foreground, #F8FAFC)',
+        background: 'var(--pom-background, #0B132B)',
+        muted:      'var(--pom-text-secondary, #94A3B8)',
+        border: {
+          DEFAULT: 'var(--pom-border, #1C2541)',
+          strong:  'var(--pom-border-strong, #3A506B)',
+        },
+        card:      'var(--pom-card, #08192E)',
+        secondary: 'var(--pom-secondary, #1C2541)',
+        surface: {
+          DEFAULT: 'var(--pom-card, #08192E)',
+          hover:   'var(--pom-surface-hover, #1C2541)',
+        },
+        primary: {
+          DEFAULT: 'var(--pom-primary, #FBB040)',
+          hover:   'var(--pom-primary-hover, #F59E0B)',
+          tint:    'var(--pom-primary-tint, rgba(251,176,64,0.12))',
+        },
+        accent: {
+          DEFAULT: 'var(--pom-accent, #00DFFF)',
+          tint:    'var(--pom-accent-tint, rgba(0,223,255,0.12))',
+        },
+        // Text scale — `text-fg`, `text-fg-secondary`, `text-fg-tertiary` (= --pom-text-*).
+        fg: {
+          DEFAULT:   'var(--pom-text-primary, #F8FAFC)',
+          secondary: 'var(--pom-text-secondary, #94A3B8)',
+          tertiary:  'var(--pom-text-tertiary, #64748B)',
+          'on-primary': 'var(--pom-text-on-primary, #0B132B)',
+        },
+        code: {
+          bg:       'var(--pom-code-bg, #0D0C0A)',
+          border:   'var(--pom-code-border, #1C1A16)',
+          fg:       'var(--pom-code-fg, #CFC9BC)',
+          strong:   'var(--pom-code-fg-strong, #ECE8DC)',
+          muted:    'var(--pom-code-muted, #8A877E)',
+          chrome:   'var(--pom-code-chrome, #4A4C52)',
+        },
+      },
+      maxWidth: {
+        container: 'var(--pom-container-max, 1320px)',
+        narrow:    'var(--pom-container-narrow, 780px)',
+      },
+      zIndex: {
+        sticky:  'var(--pom-z-sticky, 50)',
+        overlay: 'var(--pom-z-overlay, 200)',
+        drawer:  'var(--pom-z-drawer, 100)',
+        modal:   'var(--pom-z-modal, 1000)',
+        toast:   'var(--pom-z-toast, 9999)',
       },
       // Type roles — same values as --pom-type-* in tokens.css (see Heading / Text / Label).
       fontSize: {

@@ -112,11 +112,13 @@ Select.displayName = 'Select'
 // --- Field (Label + Input + hint/error message) ---
 
 export interface FieldProps {
-  label: string
+  label: React.ReactNode
   htmlFor?: string
   hint?: string
   error?: string
   required?: boolean
+  /** Right side of the label row (character counter, "optional", a help link). */
+  aside?: React.ReactNode
   children: React.ReactNode
   className?: string
 }
@@ -127,13 +129,23 @@ export const Field: React.FC<FieldProps> = ({
   hint,
   error,
   required,
+  aside,
   children,
   className = '',
 }) => (
   <div className={`pom-field ${className}`.trim()}>
-    <Label htmlFor={htmlFor} required={required}>
-      {label}
-    </Label>
+    {aside ? (
+      <div className="pom-field__label-row">
+        <Label htmlFor={htmlFor} required={required}>
+          {label}
+        </Label>
+        <span className="pom-field__aside">{aside}</span>
+      </div>
+    ) : (
+      <Label htmlFor={htmlFor} required={required}>
+        {label}
+      </Label>
+    )}
     {children}
     {hint && !error && <p className="pom-field__hint">{hint}</p>}
     {error && (

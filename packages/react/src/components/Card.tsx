@@ -2,7 +2,8 @@ import React from 'react'
 
 export type CardElevation = 0 | 1 | 2 | 3 | 4 | 5
 
-export interface CardProps extends React.HTMLAttributes<HTMLElement> {
+/** Element-specific attributes (href, type, …) are accepted for use with `as`. */
+export interface CardProps extends Omit<React.AllHTMLAttributes<HTMLElement>, 'as'> {
   elevation?: CardElevation
   padding?: 'none' | 'sm' | 'md' | 'lg'
   interactive?: boolean

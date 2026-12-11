@@ -134,6 +134,20 @@
   --pom-primary-tint:   rgba(251,176,64,0.12);
   --pom-accent-tint:    rgba(0,223,255,0.12);
 
+  /* ── Code surfaces (Terminal, code blocks) ──────────────────────────
+     A warm near-black that reads as "a screen" against the navy page. */
+  --pom-code-bg:        #0D0C0A;
+  --pom-code-border:    #1C1A16;
+  --pom-code-fg:        #CFC9BC;   /* 11.9:1 on code-bg */
+  --pom-code-fg-strong: #ECE8DC;   /* commands, cursor */
+  --pom-code-muted:     #8A877E;   /*  5.4:1 — chrome text, dim output */
+  --pom-code-chrome:    #4A4C52;   /* window dots */
+
+  /* ── Layout ─────────────────────────────────────────────────────── */
+  --pom-container-max:     1320px;
+  --pom-container-narrow:  780px;
+  --pom-container-padding: 18px;
+
   /* ── Component style knobs — themes override these ──────────────── */
   --pom-border-style:    solid;               /* blueprint: dashed           */
   --pom-font-label:      var(--pom-font-sans);/* buttons, badges, labels, nav */
@@ -142,6 +156,7 @@
 
   /* ── Layering ───────────────────────────────────────────────────── */
   --pom-z-sticky:  50;
+  --pom-z-overlay: 200;              /* floating bars, banners */
   --pom-z-drawer:  100;
   --pom-z-modal:   1000;
   --pom-z-toast:   9999;
